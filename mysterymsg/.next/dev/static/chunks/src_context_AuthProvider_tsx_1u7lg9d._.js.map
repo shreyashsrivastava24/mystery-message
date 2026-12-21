@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///D:/Web_Dev/NextJs/mysterymsg/src/context/AuthProvider.tsx"],"sourcesContent":["'use client'\r\n\r\nimport { SessionProvider } from \"next-auth/react\"\r\nexport default function AuthProvider({\r\n  children,\r\n\r\n}: {children: React.ReactNode}) {\r\n  return (\r\n    <SessionProvider>\r\n     {children}\r\n    </SessionProvider>\r\n  )\r\n}"],"names":["AuthProvider","children"],"mappings":";;;;;AAEA;AAFA;;;AAGe,SAASA,aAAa,EACnCC,QAAQ,EAEoB;IAC5B,qBACE,6LAAC,oKAAe;kBACdA;;;;;;AAGN;KATwBD"}}]
+}
