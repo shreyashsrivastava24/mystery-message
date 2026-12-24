@@ -17,7 +17,7 @@ export async function POST(request: Request) {
         message: "Not authenticated",
       },
       { status: 401 },
-    );
+    )
   }
 
   const userId = user._id;
