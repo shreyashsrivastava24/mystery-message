@@ -3,6 +3,7 @@ import UserModel from "@/model/User";
 
 export async function POST(request: Request) {
   try {
+    await dbConnect();
     const { username, code } = await request.json();
     const decodedUsername = decodeURIComponent(username);
     const user = await UserModel.findOne({
