@@ -37,7 +37,7 @@ const MessageCard = ({ message, onMessageDelete }: MessageCardProps) => {
     const handleDeleteConfirm = async () => {
     const response = await axios.delete<ApiResponse>(`/api/delete-message/${message._id}`)
     toast.success(response.data.message)
-    onMessageDelete(message._id.toString())
+    onMessageDelete(message._id)
 } 
 
 

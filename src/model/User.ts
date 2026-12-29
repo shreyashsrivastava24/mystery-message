@@ -3,7 +3,11 @@ import mongoose, { Schema, Document } from "mongoose";
 
 // JS me interface nahi hota,TS me interface object ka blueprint hota hai...Ye batata hai object me kaun-kaun si fields hongi aur unka type kya hoga.
 // extends Document isliye use kiya hai kyunki actual MongoDB document me sirf content aur createdAt hi nahi hote, balki _id, save(), deleteOne() jaise Mongoose ke built-in methods aur properties bhi hoti hain,TypeScript ko ye batana padta hai, JS me iski zarurat nahi.
-export interface Message extends Document {
+// Fix: Used Omit to resolve ObjectId vs string conflict on _id
+// (Document se baaki saare methods/properties lo, bas _id chhod do)
+
+export interface Message extends Omit<Document, "_id"> {
+  _id: string;
   content: string;
   createdAt: Date;
 }
