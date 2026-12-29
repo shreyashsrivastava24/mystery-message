@@ -29,11 +29,26 @@ export async function GET(request: Request) {
   const userId = new mongoose.Types.ObjectId(user._id);
   try {
     const user = await UserModel.aggregate([
-      { $match: { id: userId } },
-      { $unwind: "$messages" },
+      { $match: { _id: userId } },
+      {
+        $unwind: {
+          path: "$messages",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
       { $sort: { "messages.createdAt": -1 } },
-      //field hain id,messages us object me
-      { $group: { _id: "$id", messages: { $push: "$messages" } } },
+      { $group: { _id: "$_id", messages: { $push: "$messages" } } },
+      {
+        $project: {
+          messages: {
+            $filter: {
+              input: "$messages",
+              as: "message",
+              cond: { $ne: ["$$message", null] },
+            },
+          },
+        },
+      },
     ]);
     if (!user || user.length === 0) {
       return Response.json(
@@ -41,7 +56,7 @@ export async function GET(request: Request) {
           success: false,
           message: "User not found",
         },
-        { status: 401 }
+        { status: 404 }
       )
     }
 
